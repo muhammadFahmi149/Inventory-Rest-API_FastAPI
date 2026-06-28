@@ -1,0 +1,4 @@
+HOST = "http://PUBLIC_IP:8000"
+
+WAIT_TIME_MIN = 1
+WAIT_TIME_MAX = 3
