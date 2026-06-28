@@ -1,0 +1,214 @@
+Project Name
+
+Inventory Management REST API
+
+Version 1.0
+
+1. API Information
+Item	Value
+Framework	FastAPI
+Protocol	HTTP
+Data Format	JSON
+Authentication	None (Version 1.0)
+Base URL (Local)	http://localhost:8000
+Base URL (AWS)	http://EC2_PUBLIC_IP:8000
+
+2. HTTP Status Code
+Code	Meaning
+200	Success
+201	Created
+400	Bad Request
+404	Not Found
+422	Validation Error
+500	Internal Server Error
+
+3. Root Endpoint
+GET /
+Description
+
+Menampilkan informasi API.
+
+Response
+{
+    "project": "Inventory Management REST API",
+    "version": "1.0",
+    "status": "Running"
+}
+
+4. Health Endpoint
+GET /health
+Description
+
+Memastikan API berjalan dengan baik.
+
+Response
+{
+    "status": "healthy"
+}
+
+5. Categories API
+GET /categories
+
+Mengambil seluruh kategori.
+
+Response
+[
+    {
+        "id":1,
+        "name":"Electronics",
+        "description":"Electronic products"
+    }
+]
+GET /categories/{id}
+
+Mengambil detail kategori.
+
+POST /categories
+
+Request
+
+{
+    "name":"Electronics",
+    "description":"Electronic products"
+}
+
+Response
+
+{
+    "message":"Category created successfully"
+}
+PUT /categories/{id}
+
+Request
+
+{
+    "name":"Electronics Updated",
+    "description":"Updated"
+}
+DELETE /categories/{id}
+
+Response
+
+{
+    "message":"Category deleted successfully"
+}
+
+6. Suppliers API
+GET /suppliers
+
+Response
+
+[
+    {
+        "id":1,
+        "name":"PT ABC",
+        "contact_person":"John",
+        "phone":"08123456789",
+        "email":"abc@gmail.com",
+        "address":"Jakarta"
+    }
+]
+GET /suppliers/{id}
+POST /suppliers
+
+Request
+
+{
+    "name":"PT ABC",
+    "contact_person":"John",
+    "phone":"08123456789",
+    "email":"abc@gmail.com",
+    "address":"Jakarta"
+}
+PUT /suppliers/{id}
+DELETE /suppliers/{id}
+
+7. Items API
+GET /items
+
+Response
+
+[
+    {
+        "id":1,
+        "name":"Laptop ASUS",
+        "category_id":1,
+        "supplier_id":1,
+        "quantity":20,
+        "price":9500000
+    }
+]
+GET /items/{id}
+POST /items
+
+Request
+
+{
+    "name":"Laptop ASUS",
+    "description":"Gaming Laptop",
+    "category_id":1,
+    "supplier_id":1,
+    "quantity":20,
+    "price":9500000
+}
+
+Response
+
+{
+    "message":"Item created successfully"
+}
+PUT /items/{id}
+DELETE /items/{id}
+
+8. Search API
+GET
+/items/search?name=laptop
+
+Response
+
+[
+    {
+        "id":1,
+        "name":"Laptop ASUS"
+    }
+]
+
+9. Filter API
+
+Kategori
+
+GET /items?category=1
+
+Supplier
+
+GET /items?supplier=2
+
+10. Validation Rules
+Category
+Field	Rule
+name	Required
+description	Optional
+
+Supplier
+Field	Rule
+name	Required
+contact_person	Required
+phone	Required
+email	Email Format
+address	Optional
+
+Item
+Field	Rule
+name	Required
+category_id	Must Exist
+supplier_id	Must Exist
+quantity	≥ 0
+price	> 0
+
+11. Error Response
+
+Contoh:
+
+{
+    "detail":"Item not found"
+}

@@ -1,0 +1,237 @@
+Software Design Document (SDD)
+
+Mini Project
+
+Inventory Management REST API
+
+Versi : 1.0
+
+Project
+
+Implementasi dan Evaluasi Kinerja REST API FastAPI pada Infrastruktur Cloud AWS Menggunakan Monitoring dan Load Testing
+
+1. Informasi Proyek
+Item	Keterangan
+Project Name	Inventory Management REST API
+Framework	FastAPI
+Programming Language	Python 3.12
+Database	SQLite
+Cloud Platform	AWS EC2
+Monitoring	Amazon CloudWatch
+Load Testing	Locust
+API Format	REST API (JSON)
+
+2. Tujuan Sistem
+
+Inventory Management REST API dikembangkan untuk menyediakan layanan backend yang mampu melakukan pengelolaan data inventaris melalui REST API. Sistem akan diimplementasikan pada infrastruktur AWS EC2 dan dievaluasi kinerjanya menggunakan Amazon CloudWatch sebagai monitoring serta Locust sebagai alat load testing.
+
+3. Ruang Lingkup
+In Scope
+
+✅ CRUD Categories
+
+✅ CRUD Suppliers
+
+✅ CRUD Items
+
+✅ Search Item
+
+✅ Filter Item
+
+✅ Health Check
+
+✅ Monitoring
+
+✅ Load Testing
+
+Out of Scope
+
+❌ Authentication
+
+❌ Authorization
+
+❌ Dashboard Web
+
+❌ Docker
+
+❌ Kubernetes
+
+❌ Redis
+
+❌ CI/CD
+
+❌ Report Endpoint (akan dipertimbangkan pada pengembangan berikutnya)
+
+4. Arsitektur Sistem
+                Client
+         (Browser/Postman)
+                 │
+          HTTP Request
+                 │
+                 ▼
+      Inventory REST API
+            (FastAPI)
+                 │
+      CRUD Operation
+                 │
+                 ▼
+         SQLite Database
+                 │
+                 ▼
+           AWS EC2 Server
+                 │
+      Amazon CloudWatch
+5. Arsitektur Deployment
+Internet
+    │
+    ▼
+AWS EC2 Ubuntu
+│
+├── FastAPI
+├── Uvicorn
+├── SQLite
+└── CloudWatch Agent
+6. Database Design
+Entity
+
+Categories
+Field	Type
+id	Integer
+name	String
+
+Suppliers
+Field	Type
+id	Integer
+name	String
+contact_person	String
+phone	String
+
+Items
+Field	Type
+id	Integer
+name	String
+category_id	Integer (FK)
+supplier_id	Integer (FK)
+quantity	Integer
+price	Decimal
+created_at	Datetime
+updated_at	Datetime
+
+7. Entity Relationship
+Categories
+    │1
+    │
+    │
+    │N
+Items
+    │N
+    │
+    │
+    │1
+Suppliers
+
+8. API Endpoint
+Root
+Method	Endpoint
+GET	/
+
+Health
+Method	Endpoint
+GET	/health
+
+Categories
+Method	Endpoint
+GET	/categories
+GET	/categories/{id}
+POST	/categories
+PUT	/categories/{id}
+DELETE	/categories/{id}
+
+Suppliers
+Method	Endpoint
+GET	/suppliers
+GET	/suppliers/{id}
+POST	/suppliers
+PUT	/suppliers/{id}
+DELETE	/suppliers/{id}
+
+Items
+Method	Endpoint
+GET	/items
+GET	/items/{id}
+POST	/items
+PUT	/items/{id}
+DELETE	/items/{id}
+
+Search
+Method	Endpoint
+GET	/items/search
+
+Filter
+Method	Endpoint
+GET	/items?category={id}
+GET	/items?supplier={id}
+
+9. Struktur Project
+inventory-management-api/
+│
+├── app/
+│   ├── api/
+│   ├── crud/
+│   ├── models/
+│   ├── schemas/
+│   ├── core/
+│   ├── utils/
+│   └── main.py
+│
+├── tests/
+│
+├── requirements.txt
+│
+├── README.md
+│
+└── .gitignore
+
+10. Teknologi yang Digunakan
+Teknologi	Fungsi
+Python	Bahasa pemrograman
+FastAPI	REST API Framework
+Uvicorn	ASGI Server
+SQLite	Database
+SQLAlchemy	ORM
+Pydantic	Data Validation
+AWS EC2	Deployment
+CloudWatch	Monitoring
+Locust	Load Testing
+
+11. Alur Pengembangan
+Perancangan Sistem
+        │
+        ▼
+Development FastAPI
+        │
+        ▼
+Testing Local
+        │
+        ▼
+Deploy AWS EC2
+        │
+        ▼
+Monitoring
+        │
+        ▼
+Load Testing
+        │
+        ▼
+Performance Evaluation
+
+12. Target Evaluasi
+
+Parameter yang akan dianalisis pada penelitian:
+
+CPU Utilization
+Memory Utilization
+Response Time
+Throughput
+Requests per Second
+Error Rate
